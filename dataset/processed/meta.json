@@ -1,0 +1,22 @@
+{
+  "n_classes": 8,
+  "target_words": [
+    "down",
+    "left",
+    "no",
+    "right",
+    "stop",
+    "up"
+  ],
+  "missing_words": [
+    "ok"
+  ],
+  "silence_label": 6,
+  "unknown_label": 7,
+  "n_train": 30030,
+  "n_val": 3753,
+  "n_test": 3755,
+  "mfcc_timesteps": 97,
+  "mfcc_coeffs": 13,
+  "sample_rate": 16000
+}
