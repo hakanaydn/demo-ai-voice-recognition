@@ -1,0 +1,15 @@
+build/
+saved_model/
+model.tflite
+__pycache__/
+*.pyc
+*.so
+*.tar.gz
+*.npy
+CMakeFiles/
+cmake-build-*/
+*.swp
+.vscode/
+.idea/
+dataset/raw/
+models/
