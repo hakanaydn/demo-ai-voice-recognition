@@ -28,6 +28,7 @@ string(REPLACE "\n" ";" TF_COMPILE_FLAGS_LIST ${TF_COMPILE_FLAGS})
 set(SOURCES
   realtime.cpp
   audio_capture.cpp
+  ring_buffer.cpp
   preprocess.cpp
   classifier.cpp
 )
@@ -45,4 +46,5 @@ target_link_libraries(realtime PRIVATE
   ${ALSA_LIBRARIES}
   dl
   m
+  pthread
 )
