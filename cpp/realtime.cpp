@@ -124,7 +124,9 @@ int main(int argc, char* argv[])
     const int chunk_size = sample_rate;  // 1s chunks for ALSA
     AudioCapture capture(sample_rate, 1, chunk_size);
     if (!capture.open()) return 1;
-    if (!capture.open_playback()) return 1;
+    if (test_mode) {
+        if (!capture.open_playback()) return 1;
+    }
 
     // --- Ring Buffer (3 saniye) ---
     const int buffer_capacity = sample_rate * 3;
@@ -180,15 +182,11 @@ int main(int argc, char* argv[])
         }
 
         if (test_mode) {
-            // Loopback: sadece oynat
             capture.write(window);
         } else {
-            // Normal: MFCC + Inference + Playback
             auto features = mfcc_extractor.compute(window);
             float confidence = 0.0f;
             int label = classifier.predict(features, &confidence);
-
-            capture.write(window);
 
             if (label >= 0 && confidence >= confidence_threshold) {
                 std::string cmd = classifier.class_name(label);
